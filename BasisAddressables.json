@@ -1,0 +1,70 @@
+{
+  "entries": [
+    {
+      "path": "Freehand/InternalPrefabs/FreehandMenu.prefab",
+      "address": "HVR.Freehand/FreehandMenu",
+      "group": "HVR Freehand Menu",
+      "labels": []
+    },
+    {
+      "path": "Freehand/Shaders/Text/FreehandMenuKnock.shader",
+      "address": "HVR.Freehand/Shared/FreehandMenuKnock",
+      "group": "HVR Freehand Menu",
+      "labels": []
+    },
+    {
+      "path": "Freehand/Shaders/Text/FreehandMenuKnockGhost.shader",
+      "address": "HVR.Freehand/Shared/FreehandMenuKnockGhost",
+      "group": "HVR Freehand Menu",
+      "labels": []
+    },
+    {
+      "path": "Freehand/Shaders/Text/FreehandMenuText.shader",
+      "address": "HVR.Freehand/Shared/FreehandMenuText",
+      "group": "HVR Freehand Menu",
+      "labels": []
+    },
+    {
+      "path": "Freehand/Shaders/Text/FreehandMenuTextGhost.shader",
+      "address": "HVR.Freehand/Shared/FreehandMenuTextGhost",
+      "group": "HVR Freehand Menu",
+      "labels": []
+    },
+    {
+      "path": "Freehand/Generated/MenuFontDynIcons.asset",
+      "address": "HVR.Freehand/Shared/MenuFontDynIcons",
+      "group": "HVR Freehand Menu",
+      "labels": []
+    },
+    {
+      "path": "Freehand/InternalPrefabs/FontSets/FreehandFontSet-Ja.prefab",
+      "address": "HVR.Freehand/FontSet/Ja",
+      "group": "HVR Freehand Menu Fonts",
+      "labels": []
+    },
+    {
+      "path": "Freehand/InternalPrefabs/FontSets/FreehandFontSet-Ko.prefab",
+      "address": "HVR.Freehand/FontSet/Ko",
+      "group": "HVR Freehand Menu Fonts",
+      "labels": []
+    },
+    {
+      "path": "Freehand/InternalPrefabs/FontSets/FreehandFontSet-ZhCn.prefab",
+      "address": "HVR.Freehand/FontSet/ZhCn",
+      "group": "HVR Freehand Menu Fonts",
+      "labels": []
+    },
+    {
+      "path": "Freehand/InternalPrefabs/FontSets/FreehandFontSet-ZhHk.prefab",
+      "address": "HVR.Freehand/FontSet/ZhHk",
+      "group": "HVR Freehand Menu Fonts",
+      "labels": []
+    },
+    {
+      "path": "Freehand/InternalPrefabs/FontSets/FreehandFontSet-ZhTw.prefab",
+      "address": "HVR.Freehand/FontSet/ZhTw",
+      "group": "HVR Freehand Menu Fonts",
+      "labels": []
+    }
+  ]
+}
