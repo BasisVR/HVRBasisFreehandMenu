@@ -27,6 +27,9 @@ namespace HVR.Freehand.Internal
         internal Func<int> Get;
         internal Action<int> Set;                  // (the value, clamped to 0-100 by the caller's own setter) on every frame of a drag and at its end
         internal Action Reset;                     // puts the value back to its default (the thumbstick click / the middle mouse button, asked twice); null = the page cannot be reset
+        internal Func<float> GetFraction;          // a value finer than 1%: its place in the range (0-1), read in place of Get; null = Get
+        internal Action<float> SetFraction;        // the same for Set; such a slider is never snapped
+        internal bool ApplyOnRelease;              // the value is applied once, when the drag ends (as Basis' own sliders), not while it moves
     }
 
     // The colour a colour picker page of ours picks. The units are those of the picker: lightness in steps of 0.005 (-1 = the lightness the menu uses for its own colours),

@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "每 5%"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "恢復預設？"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "追蹤"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "水平限制"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "垂直限制"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "水平增益"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "垂直增益"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "雙眼匯聚"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "水平偏移"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "垂直偏移"
     }
   ]
 }

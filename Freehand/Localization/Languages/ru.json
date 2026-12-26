@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "Каждые 5%"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "Сбросить до значения по умолчанию?"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "Отслеживание"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "Предел по горизонтали"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "Предел по вертикали"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "Усиление по горизонтали"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "Усиление по вертикали"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "Конвергенция"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "Смещение по горизонтали"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "Смещение по вертикали"
     }
   ]
 }

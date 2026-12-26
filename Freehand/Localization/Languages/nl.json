@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "Elke 5%"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "Standaardwaarde herstellen?"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "Tracking"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "Horizontale limiet"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "Verticale limiet"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "Horizontale versterking"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "Verticale versterking"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "Convergentie"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "Horizontale verschuiving"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "Verticale verschuiving"
     }
   ]
 }

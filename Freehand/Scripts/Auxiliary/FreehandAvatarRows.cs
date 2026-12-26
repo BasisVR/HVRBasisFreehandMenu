@@ -148,10 +148,10 @@ namespace HVR.Freehand.Internal
                     if (_menu._org._topGroup[topBase + t] >= 0 && _menu._org._avEdit == 1 && _menu._org._groupOpen[_menu._org._topGroup[topBase + t]] == 1) want += _menu._org._memberCount[_menu._org._topGroup[topBase + t]];
                 }
             }
-            bool resetRow = kind == KindAvatar && _menu._org._avEdit == 0;     // the Avatar page ends with Reset values to defaults (the Favourites page, the groups and edit mode do not)
-            int total = resetRow ? want + 1 : want;                 // (the rows asked for, with the reset row: never more than MaxRows rows are written)
+            bool resetRow = kind == KindAvatar && _menu._org._avEdit == 0;     // the Avatar page ends with Custom Scale, Feminine and Reset values to defaults (the Favourites page, the groups and edit mode do not)
+            int total = resetRow ? want + 3 : want;                 // (the rows asked for, with the Custom Scale, Feminine and reset rows: never more than MaxRows rows are written)
             int cap = total > MaxRows ? MaxRows - 1 : MaxRows;     // (cannot happen with the limits of the arrangement; the last row would say how many more there are)
-            if (resetRow) cap--;                                    // (the reset row is the last one, after "+N")
+            if (resetRow) cap -= 3;                                 // (the Custom Scale, Feminine and reset rows are the last ones, after "+N")
             int lines = 0;
             if (group >= 0)
             {
@@ -193,10 +193,24 @@ namespace HVR.Freehand.Internal
             }
             if (resetRow)
             {
+                lines = AddScaleRow(hand, lines);
+                lines = AddFeminineRow(hand, lines);
                 SetRow(hand, lines, RowReset, _menu._translations.T(T_ResetValues), _menu._settings._resetHand == hand ? _menu._translations.T(T_AreYouSure) : "", null, -1, "", -1);
                 lines++;
             }
             SetRowCount(hand, lines);
+        }
+
+        private int AddScaleRow(int hand, int lines)
+        {
+            SetRow(hand, lines, RowScale, _menu._translations.T(T_CustomScale), _menu._translations.T(global::Basis.BasisUI.BasisSettingsDefaults.CustomScale.RawValue ? T_On : T_Off), null, -1, "", -1);
+            return lines + 1;
+        }
+
+        private int AddFeminineRow(int hand, int lines)
+        {
+            SetRow(hand, lines, RowFeminine, _menu._translations.T(T_Feminine), _menu._translations.T(global::Basis.BasisUI.BasisSettingsDefaults.FeminineLocomotion.RawValue ? T_On : T_Off), null, -1, "", -1);
+            return lines + 1;
         }
 
         private void SetRowCount(int hand, int lines)
@@ -220,7 +234,7 @@ namespace HVR.Freehand.Internal
             }
             bool resetRow = kind == KindAvatar;
             bool shown = kind == KindAvatar || (kind == KindFolder && folder >= 0);
-            int cap = resetRow ? MaxRows - 2 : MaxRows - 1;   // (room for "+N")
+            int cap = resetRow ? MaxRows - 4 : MaxRows - 1;   // (room for "+N", Custom Scale, Feminine and Reset values)
             int lines = 0;
             int over = 0;
             for (int i = 0; shown && i < _menu._org._avIdCount; i++)
@@ -236,6 +250,8 @@ namespace HVR.Freehand.Internal
             }
             if (resetRow)
             {
+                lines = AddScaleRow(hand, lines);
+                lines = AddFeminineRow(hand, lines);
                 SetRow(hand, lines, RowReset, _menu._translations.T(T_ResetValues), _menu._settings._resetHand == hand ? _menu._translations.T(T_AreYouSure) : "", null, -1, "", -1);
                 lines++;
             }
@@ -312,6 +328,7 @@ namespace HVR.Freehand.Internal
         internal bool ItemOpensPage(int hand, int i)
         {
             if (i < 0 || i >= _avCount[hand]) return false;
+            if (_menu._org._avRowKind[hand * MaxRows + i] == RowScale) return true;
             string key = _avKey[hand * MaxRows + i];
             if (key.Length > 4 && _menu._org.KeyColl(key) == CollFavourites)
             {
@@ -351,6 +368,18 @@ namespace HVR.Freehand.Internal
                 return true;
             }
             if (_menu._settings._resetHand == hand && rowKind != RowReset) { _menu._settings._resetHand = -1; RefreshRows(hand); }   // another row was clicked: "Are you sure?" is gone
+            if (rowKind == RowScale)
+            {
+                _menu._own.Open(hand, _menu._own.AvatarScale, slot);
+                return true;
+            }
+            if (rowKind == RowFeminine)
+            {
+                global::Basis.BasisSettingsBinding<bool> feminine = global::Basis.BasisUI.BasisSettingsDefaults.FeminineLocomotion;
+                feminine.SetValue(!feminine.RawValue);
+                RefreshRows(hand);
+                return true;
+            }
             if (rowKind == RowReset)
             {
                 if (_menu._settings._resetHand != hand) _menu._settings._resetHand = hand;   // first click: "Are you sure?" (until the page is left)

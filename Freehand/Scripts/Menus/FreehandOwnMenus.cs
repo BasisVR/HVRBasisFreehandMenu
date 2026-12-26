@@ -126,6 +126,7 @@ namespace HVR.Freehand.Internal
             };
             Register(ColorTest, FreehandLayout.Vertical, ColorItems(ColorTest, false));
             BuildTracking();
+            BuildAvatarScale();
             Register(Main, FreehandLayout.CenterAndSides, MainItems());
             Register(FavEdit, FreehandLayout.Vertical, FavEditItems());
             FavRemove.Count = h => _menu._favs.FavRemoveCount();

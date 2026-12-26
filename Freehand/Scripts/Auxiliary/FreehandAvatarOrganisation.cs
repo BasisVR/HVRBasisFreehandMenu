@@ -36,6 +36,8 @@ namespace HVR.Freehand.Internal
         internal const int RowGroup = 2;                    // the header of a group (click: open / close it)
         internal const int RowReset = 4;                    // the "Reset to defaults" row, always the last one of a top page (two clicks)
         internal const int RowEdit = 3;                     // the "Edit mode" row, the first one of the Avatar page (Edit mode ON / OFF); Change order and groups (Favourites in edit mode) has none
+        internal const int RowFeminine = 6;                 // the Feminine row of the Avatar page, just above Reset values (Feminine ON / OFF, the stock locomotion's feminine idle and fall)
+        internal const int RowScale = 7;                    // the Custom Scale row of the Avatar page, above Feminine (ON / OFF for the avatar that is worn; opens FreehandOwnMenus.AvatarScale)
         internal const int RowEditSub = 5;                  // the first row of the Favourites page outside edit mode: "Edit mode >" opens FreehandOwnMenus.FavEdit
 
         // ---- Limits ----
@@ -523,7 +525,7 @@ namespace HVR.Freehand.Internal
         {
             int rowIndex = hand * MaxRows + i;
             int rowKind = _avRowKind[rowIndex];
-            if (rowKind == RowEdit || rowKind == RowOther || rowKind == RowReset) return _menu._avatarRows._avName[rowIndex];
+            if (rowKind == RowEdit || rowKind == RowOther || rowKind == RowReset || rowKind == RowFeminine || rowKind == RowScale) return _menu._avatarRows._avName[rowIndex];
             int group = _avRowGroup[rowIndex];
             if (rowKind == RowGroup)
             {

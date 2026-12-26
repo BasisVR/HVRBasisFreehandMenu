@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "Tous les 5%"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "Rétablir la valeur par défaut ?"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "Suivi"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "Limite horizontale"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "Limite verticale"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "Gain horizontal"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "Gain vertical"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "Convergence"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "Décalage horizontal"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "Décalage vertical"
     }
   ]
 }

@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "প্রতি ৫%-এ"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "ডিফল্টে রিসেট করবেন?"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "ট্র্যাকিং"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "অনুভূমিক সীমা"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "উল্লম্ব সীমা"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "অনুভূমিক গেইন"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "উল্লম্ব গেইন"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "কনভারজেন্স"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "অনুভূমিক অফসেট"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "উল্লম্ব অফসেট"
     }
   ]
 }

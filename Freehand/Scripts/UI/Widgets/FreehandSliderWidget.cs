@@ -69,7 +69,7 @@ namespace HVR.Freehand.Internal
         internal int SliderPercent(int hand)
         {
             FreehandOwnSlider own = _menu._own.SliderOf(hand);
-            if (own != null) return _menu._input[hand].Drag == 1 ? Mathf.RoundToInt(_menu._input[hand].DragFrac * 100f) : own.Get();
+            if (own != null) return _menu._input[hand].Drag == 1 ? Mathf.RoundToInt(_menu._input[hand].DragFrac * 100f) : own.GetFraction != null ? Mathf.RoundToInt(own.GetFraction() * 100f) : own.Get();
             if (_menu._nav.PageKind(hand) == KindPropSlider)
             {
                 int at = _menu._bookmarkBar.PageSliderItem(hand);
@@ -86,7 +86,14 @@ namespace HVR.Freehand.Internal
             FreehandOwnSlider own = _menu._own.SliderOf(hand);
             if (own != null)
             {
-                own.Set(Mathf.RoundToInt(_menu._input[hand].DragFrac * 100f));
+                if (own.SetFraction != null)
+                {
+                    own.SetFraction(_menu._input[hand].DragFrac);
+                }
+                else
+                {
+                    own.Set(Mathf.RoundToInt(_menu._input[hand].DragFrac * 100f));
+                }
                 return;
             }
             if (_menu._nav.PageKind(hand) == KindPropSlider)
@@ -139,7 +146,7 @@ namespace HVR.Freehand.Internal
             if (own != null)
             {
                 _menu._input[hand].Drag = 1;
-                _menu._input[hand].DragFrac = own.Get() / 100f;
+                _menu._input[hand].DragFrac = own.GetFraction != null ? own.GetFraction() : own.Get() / 100f;
                 _menu._input[hand].DragAt = 0f;
                 _menu._input[hand].DragSet = 0;
                 return;
@@ -225,14 +232,14 @@ namespace HVR.Freehand.Internal
             float anchorY = _menu._nav._backY[hand * MaxDepth + _menu._hands[hand].Depth];
             Vector3 pL = _menu._layout.PosAt(hand, anchorX + SliderStart, anchorY);
             Vector3 pR = _menu._layout.PosAt(hand, anchorX + SliderStart + SliderLen, anchorY);
-            float cur = bg ? own.Get() / 100f : ps >= 0 ? _menu._registry.SliderFraction(ps) : (fv >= 0 ? _menu._favs.FavFraction(fv) : SliderFraction(item));
+            float cur = bg ? (own.GetFraction != null ? own.GetFraction() : own.Get() / 100f) : ps >= 0 ? _menu._registry.SliderFraction(ps) : (fv >= 0 ? _menu._favs.FavFraction(fv) : SliderFraction(item));
             if (_menu._input[hand].Drag == 1)
             {
                 float aimed = _menu._input[hand].StickDrag == 1 ? _menu._input[hand].StickFrac : AimFraction(hand, anchorX, _menu._input[hand].DragFrac);   // (Allow thumbstick select: the angle of the thumbstick)
                 // Snap sliders only concerns sliders that read 0% to 100%: a slider of metres, degrees or a range such as 0% to 150% is not snapped
-                _menu._input[hand].DragFrac = (fv >= 0 && _menu._favs._favPercent[fv] == 0) || (ps >= 0 && !_menu._registry.SliderIsPercent(ps)) ? aimed : SnapFraction(aimed);
+                _menu._input[hand].DragFrac = (fv >= 0 && _menu._favs._favPercent[fv] == 0) || (ps >= 0 && !_menu._registry.SliderIsPercent(ps)) || (bg && own.SetFraction != null) ? aimed : SnapFraction(aimed);
                 _menu._input[hand].DragSet = 1;
-                if (Time.time >= _menu._input[hand].DragAt)
+                if (Time.time >= _menu._input[hand].DragAt && !(bg && own.ApplyOnRelease))
                 {
                     _menu._input[hand].DragAt = Time.time + SliderApplySeconds;
                     ApplySlider(hand);
