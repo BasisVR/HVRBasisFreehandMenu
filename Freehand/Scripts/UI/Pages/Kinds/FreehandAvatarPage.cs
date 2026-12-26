@@ -49,7 +49,7 @@ namespace HVR.Freehand.Internal
         {
             int rowKind = i < m._avatarRows._avCount[hand] ? m._org._avRowKind[hand * MaxRows + i] : RowOther;
             if (rowKind == RowEditSub) return FlagCenter;   // "Edit mode >" opens a page: centred, no label / value split
-            if (rowKind == RowEdit || rowKind == RowReset) return 0;   // (the Reset values row is a row with its label and a value ("Are you sure?"), clickable)
+            if (rowKind == RowEdit || rowKind == RowReset || rowKind == RowFeminine || rowKind == RowScale) return 0;   // (the Reset values row is a row with its label and a value ("Are you sure?"), clickable)
             if (rowKind == RowGroup) return m._org._avEdit == 1 ? 0 : FlagCenter;   // a group: centred with its folder icon, or left-aligned with its handle in edit mode
             if (rowKind == RowItem && m._org.PageColl(hand) == CollFavourites)
             {

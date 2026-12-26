@@ -316,6 +316,8 @@ namespace HVR.Freehand.Internal
             if ((kind == KindAvatar || kind == KindGroup || kind == KindFolder || kind == KindFavourites) && _menu._avatarRows._avItem[hand * MaxRows + slot] == null && _menu._org._avRowKind[hand * MaxRows + slot] == RowEdit) return T_EditMode;
             if (kind == KindFavourites && _menu._avatarRows._avItem[hand * MaxRows + slot] == null && _menu._org._avRowKind[hand * MaxRows + slot] == RowEditSub) return T_EditModeSub;
             if ((kind == KindAvatar || kind == KindGroup || kind == KindFolder || kind == KindFavourites) && _menu._avatarRows._avItem[hand * MaxRows + slot] == null && _menu._org._avRowKind[hand * MaxRows + slot] == RowReset) return T_ResetValues;
+            if (kind == KindAvatar && _menu._avatarRows._avItem[hand * MaxRows + slot] == null && _menu._org._avRowKind[hand * MaxRows + slot] == RowFeminine) return T_Feminine;
+            if (kind == KindAvatar && _menu._avatarRows._avItem[hand * MaxRows + slot] == null && _menu._org._avRowKind[hand * MaxRows + slot] == RowScale) return T_CustomScale;
             if ((kind == KindAvatar || kind == KindGroup || kind == KindFolder || kind == KindFavourites) && _menu._avatarRows._avItem[hand * MaxRows + slot] == null && _menu._org._avRowKind[hand * MaxRows + slot] == RowOther && _menu._avatarRows._avName[hand * MaxRows + slot] == _menu._translations.T(T_None)) return T_None;
             return -1;
         }
@@ -323,6 +325,8 @@ namespace HVR.Freehand.Internal
         internal int ValueKey(int hand, int slot)
         {
             if (_menu._org.OrgTopPage(hand) && slot < _menu._avatarRows._avCount[hand] && _menu._org._avRowKind[hand * MaxRows + slot] == RowReset) return _menu._settings._resetHand == hand ? T_AreYouSure : -1;
+            if (_menu._org.OrgTopPage(hand) && slot < _menu._avatarRows._avCount[hand] && _menu._org._avRowKind[hand * MaxRows + slot] == RowFeminine) return global::Basis.BasisUI.BasisSettingsDefaults.FeminineLocomotion.RawValue ? T_On : T_Off;
+            if (_menu._org.OrgTopPage(hand) && slot < _menu._avatarRows._avCount[hand] && _menu._org._avRowKind[hand * MaxRows + slot] == RowScale) return global::Basis.BasisUI.BasisSettingsDefaults.CustomScale.RawValue ? T_On : T_Off;
             if (_menu._org.OrgTopPage(hand)) return slot < _menu._avatarRows._avCount[hand] && _menu._org._avRowKind[hand * MaxRows + slot] == RowEdit ? (_menu._org._avEdit == 1 ? T_On : T_Off) : -1;
             if (IsOwnKind(_menu._nav.PageKind(hand))) return _menu._menus.OwnItemAt(hand, slot)?.ValueKeyAt(hand, slot) ?? -1;
             return -1;

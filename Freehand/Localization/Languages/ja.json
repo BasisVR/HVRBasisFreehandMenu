@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "5%ごと"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "デフォルトに戻しますか？"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "トラッキング"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "水平方向の上限"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "垂直方向の上限"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "水平方向のゲイン"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "垂直方向のゲイン"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "輻輳"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "水平方向のオフセット"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "垂直方向のオフセット"
     }
   ]
 }

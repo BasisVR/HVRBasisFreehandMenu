@@ -191,7 +191,10 @@ namespace HVR.Freehand.Internal
         internal const int T_OffsetX = 109;
         internal const int T_OffsetY = 110;
         internal const int T_ResetAsk = 111;
-        internal const int TKeys = 112;
+        internal const int T_Feminine = 112;
+        internal const int T_CustomScale = 113;
+        internal const int T_AvatarHeight = 114;
+        internal const int TKeys = 115;
         // The icons of the keys that have one: Material Icons, in the voffset the menu's icons use. They are not part of the label (neither in the translation files nor in Label): only what the menu
         // draws has them (T), as only the menu's own fonts have these characters.
         private const string IconBack = "<voffset=-0.14em>\ue5c4</voffset> ";       // arrow_back
@@ -290,6 +293,9 @@ namespace HVR.Freehand.Internal
             (T_Convergence, "freehand.tracking.convergence"),
             (T_OffsetX, "freehand.tracking.horizontal_offset"),
             (T_OffsetY, "freehand.tracking.vertical_offset"),
+            (T_Feminine, "settings.myAvatar.feminine"),
+            (T_CustomScale, "settings.bodyTracking.customScale"),
+            (T_AvatarHeight, "settings.bodyTracking.avatarHeightScale"),
         };
 
         internal FreehandTranslations()

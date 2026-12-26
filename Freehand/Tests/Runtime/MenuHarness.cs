@@ -96,7 +96,6 @@ namespace HVR.Freehand.Tests
             Menu = MenuObject.GetComponentInChildren<MenuShell>(true).Core;
             yield return Frames(45);   // Start, the first poll of the rig, the saved settings (loaded 0.5 s after the start)
             Menu._settings._open.LeftStick = true;   // (off by default: most tests are about what the left hand's menu does, not about how it opens; not saved)
-            Menu._settings._open.RKey = true;        // (off by default too: the desktop tests open the menu with R; not saved)
             if (english) Menu.Host.SetLanguageForTest("en");
             yield return Frames(2);
         }

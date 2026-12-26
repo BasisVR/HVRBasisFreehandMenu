@@ -1,18 +1,20 @@
 // How the player opens the Freehand menu: four switches that are only in Basis' Settings (the "Freehand menu" tab, FreehandBasisSettingsTab), not in the Options of the menu itself.
-// Saved apart from the options (store "freehandmenu", key "open-v2"), so the text of the options stays as it was. The text is four characters, 0 or 1, in the order of the fields.
+// Saved apart from the options (store "freehandmenu", key "open-v3"), so the text of the options stays as it was. The text is four characters, 0 or 1, in the order of the fields.
 // "-v2" since the Release (2026-12-05): the Beta's "open-v1" is not read, every player starts from the defaults below (see Data/FreehandSettingsFile.cs).
+// "-v3" since R opens the menu by default (2026-12-21): an "open-v2" text keeps its three thumbstick / main menu switches, and R takes the new default.
 using System;
 
 namespace HVR.Freehand.Internal
 {
     internal sealed class FreehandOpenSettings
     {
-        internal const string Key = "open-v2";
+        internal const string Key = "open-v3";
+        internal const string KeyV2 = "open-v2";
 
         internal bool LeftStick;               // Press left thumbstick to open Freehand menu (default OFF)
         internal bool RightStick = true;       // Press right thumbstick to open Freehand menu (default ON)
         internal bool HoldMainMenu = true;     // Hold main menu button down to open Freehand menu (default ON)
-        internal bool RKey;                    // Press R key to open Freehand menu (default OFF)
+        internal bool RKey = true;             // Press R key to open Freehand menu (default ON)
 
         // Whether the thumbstick click of the hand (0 left, 1 right) may open the menu.
         internal bool StickOpens(int hand) { return hand == 0 ? LeftStick : RightStick; }
@@ -35,7 +37,12 @@ namespace HVR.Freehand.Internal
         internal void Load()
         {
             byte[] data = FreehandSave.Load(FreehandSettingsFile.SettingsStore, Key);
-            if (data == null) return;
+            if (data == null)
+            {
+                data = FreehandSave.Load(FreehandSettingsFile.SettingsStore, KeyV2);
+                if (data == null) return;
+                if (data.Length > 3) Array.Resize(ref data, 3);
+            }
             char[] chars = new char[data.Length];
             for (int i = 0; i < data.Length; i++) chars[i] = (char)data[i];
             Decode(new string(chars));

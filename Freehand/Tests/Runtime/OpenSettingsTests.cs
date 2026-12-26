@@ -7,14 +7,14 @@ namespace HVR.Freehand.Tests
     public class OpenSettingsTests
     {
         [Test]
-        public void Defaults_AreRightStickAndHold()
+        public void Defaults_AreRightStickHoldAndR()
         {
             var s = new FreehandOpenSettings();
             Assert.IsFalse(s.StickOpens(0));
             Assert.IsTrue(s.StickOpens(1));
             Assert.IsTrue(s.HoldMainMenu);
-            Assert.IsFalse(s.RKey);
-            Assert.AreEqual("0110", s.Encode());
+            Assert.IsTrue(s.RKey);
+            Assert.AreEqual("0111", s.Encode());
         }
 
         [Test]

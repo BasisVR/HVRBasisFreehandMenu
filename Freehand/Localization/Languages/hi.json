@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "हर 5% पर"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "डिफ़ॉल्ट पर रीसेट करें?"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "ट्रैकिंग"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "क्षैतिज सीमा"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "ऊर्ध्वाधर सीमा"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "क्षैतिज गेन"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "ऊर्ध्वाधर गेन"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "कन्वर्जेंस"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "क्षैतिज ऑफ़सेट"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "ऊर्ध्वाधर ऑफ़सेट"
     }
   ]
 }

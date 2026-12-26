@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "كل 5%"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "إعادة التعيين إلى القيمة الافتراضية؟"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "التتبع"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "الحد الأفقي"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "الحد الرأسي"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "الكسب الأفقي"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "الكسب الرأسي"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "التقارب"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "الإزاحة الأفقية"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "الإزاحة الرأسية"
     }
   ]
 }

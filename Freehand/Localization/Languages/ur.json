@@ -313,6 +313,42 @@
     {
       "key": "freehand.snap.every_5",
       "value": "ہر 5% پر"
+    },
+    {
+      "key": "freehand.common.reset_value_ask",
+      "value": "ڈیفالٹ پر ری سیٹ کریں؟"
+    },
+    {
+      "key": "freehand.main.tracking",
+      "value": "ٹریکنگ"
+    },
+    {
+      "key": "freehand.tracking.horizontal_limit",
+      "value": "افقی حد"
+    },
+    {
+      "key": "freehand.tracking.vertical_limit",
+      "value": "عمودی حد"
+    },
+    {
+      "key": "freehand.tracking.horizontal_gain",
+      "value": "افقی گین"
+    },
+    {
+      "key": "freehand.tracking.vertical_gain",
+      "value": "عمودی گین"
+    },
+    {
+      "key": "freehand.tracking.convergence",
+      "value": "کنورجنس"
+    },
+    {
+      "key": "freehand.tracking.horizontal_offset",
+      "value": "افقی آفسیٹ"
+    },
+    {
+      "key": "freehand.tracking.vertical_offset",
+      "value": "عمودی آفسیٹ"
     }
   ]
 }

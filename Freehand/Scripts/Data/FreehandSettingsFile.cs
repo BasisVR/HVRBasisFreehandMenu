@@ -6,7 +6,7 @@
 //
 // The keys are "-v2" since the Release (2026-12-05): many defaults changed since the Beta, whose builds wrote "-v1". A player with no "-v2" text yet starts with the defaults of the
 // Release, keeping only their bookmarks (read from "options-v1") and their arrangement (copied from "avatar-arrange-v1"); the "-v1" texts are never changed or deleted, so a Beta build
-// still finds its own. The ways to open the menu (FreehandOpenSettings, "open-v2") start from their defaults too.
+// still finds its own. The ways to open the menu (FreehandOpenSettings, "open-v3") start from their defaults too.
 // The menu holds it as _settingsFile.
 
 using System;
