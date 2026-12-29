@@ -1,3 +1,4 @@
+using Basis.Scripts.BasisSdk.Players;
 using UnityEngine;
 using static HVR.Freehand.Internal.FreehandLayoutEngine;
 using static HVR.Freehand.Internal.FreehandSlots;
@@ -196,12 +197,16 @@ namespace HVR.Freehand.Internal
         {
             FreehandTick.Add(_controls.Tick);
             FreehandRender.Add(_drawer.OnBeforeRender);
+            BasisHeightDriver.OnDeviceScaleChanged += _controls.OnDeviceScaleChanged;
+            BasisLocalPlayer.OnPlayersHeightChangedNextFrame += _controls.OnHeightChanged;
         }
 
         internal void OnDisable()
         {
             FreehandTick.Remove(_controls.Tick);
             FreehandRender.Remove(_drawer.OnBeforeRender);
+            BasisHeightDriver.OnDeviceScaleChanged -= _controls.OnDeviceScaleChanged;
+            BasisLocalPlayer.OnPlayersHeightChangedNextFrame -= _controls.OnHeightChanged;
             ReleasePlayer();
         }
 

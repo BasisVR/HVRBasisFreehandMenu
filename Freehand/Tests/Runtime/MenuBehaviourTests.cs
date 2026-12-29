@@ -227,6 +227,43 @@ namespace HVR.Freehand.Tests
             return _m.Camera.WorldToScreenPoint(state.Start + offset) - _m.Camera.WorldToScreenPoint(state.Start);
         }
 
+        // ---- the player's size changes while the menu is open ----
+
+        [UnityTest]
+        public IEnumerator Vr_TheMenuFollowsThePlayersSize() => FollowsTheSize(false);
+
+        [UnityTest]
+        public IEnumerator Desktop_TheMenuFollowsThePlayersSize() => FollowsTheSize(true);
+
+        private IEnumerator FollowsTheSize(bool desktop)
+        {
+            yield return Start(desktop);
+            yield return _m.Open(R);
+            yield return _m.ClickLabel("Options");   // (a page that is slid to its centre)
+            _m.AimAway(R);
+            yield return _m.Settle();
+            var state = _m.Menu._hands[R];
+            FakeRig rig = (FakeRig)FreehandPlayers.Fake;
+            Vector3 eye = _m.Camera.transform.position;
+            float size = state.MScale, radius = state.Radius;
+            Vector3 origin = state.Origin - eye, start = state.Start - eye;
+            float now = 1f;
+            foreach (float next in new[] { 0.3f / 1.6f, 5f / 1.6f, 1f })
+            {
+                eye = new Vector3(0f, 1.6f * next, 0f);
+                rig.Scale = next;
+                _m.Camera.transform.position = eye;
+                _m.Menu._controls.OnDeviceScaleChanged(new BasisHeightDriver.BasisDeviceScaleChange { OldScale = now, NewScale = next });
+                _m.AimAway(R);
+                yield return _m.Frames(2);
+                now = next;
+                Assert.AreEqual(size * next, state.MScale, 1e-4f * next, "the size at " + next);
+                Assert.AreEqual(radius * next, state.Radius, 1e-4f * next);
+                Assert.Less((state.Origin - eye - origin * next).magnitude, 1e-3f * next, "the place at " + next);
+                Assert.Less((state.Start - eye - start * next).magnitude, 1e-3f * next, "the page's place at " + next);
+            }
+        }
+
         // ---- how the menu is opened (FreehandOpenSettings: only in Basis' Settings) ----
 
         [UnityTest]

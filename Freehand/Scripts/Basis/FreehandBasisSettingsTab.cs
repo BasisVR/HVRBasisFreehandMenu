@@ -116,6 +116,7 @@ namespace HVR.Freehand.Internal
 
             // Reset to defaults: as in the menu's Debug page (the language and the bookmarks stay).
             PanelButton reset = PanelButton.CreateNew(container);
+            global::Basis.Scripts.UI.BasisExactClick.Mark(reset);
             reset.Descriptor.SetTitle(t.Label(T_Reset));
             reset.OnClicked += () =>
             {

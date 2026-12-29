@@ -14,22 +14,15 @@ namespace HVR.Freehand.Internal
         Transform Bone(HumanBodyBones bone);
     }
 
-    // Direct call into Basis (replaces BasisPlayersShim.Local and GetAvatarScale).
+    // Direct call into Basis (replaces BasisPlayersShim.Local).
     internal static class FreehandPlayers
     {
         internal static BasisLocalPlayer Local => BasisLocalPlayer.Instance;
 
-        /// <summary>Humanoid scale of the worn avatar, 1 at default height; 0 when no avatar is loaded.</summary>
-        private static float GetAvatarScale(BasisPlayer player)
-        {
-            BasisAvatar avatar = player != null ? player.BasisAvatar : null;
-            return avatar != null && avatar.IsReady ? avatar.HumanScale : 0f;
-        }
-
         // Seam for the tests (Tests/Runtime/FakeRig.cs): a stand-in for the local player's avatar.
         internal static IFreehandRig Fake;
 
-        /// <summary>The animator of the local player's avatar (null when there is none) and the avatar's scale (0 when unknown).</summary>
+        /// <summary>The animator of the local player's avatar (null when there is none) and the player's size in the world, 1 at the default height: what Basis' main menu is sized by.</summary>
         internal static Animator LocalAnimator(out float scale)
         {
             if (Fake != null)
@@ -44,7 +37,7 @@ namespace HVR.Freehand.Internal
             if (av == null) return null;
             Animator an = av.Animator;
             if (an == null) return null;
-            scale = GetAvatarScale(p);
+            scale = BasisHeightDriver.UserToDefaultRatioScaled;
             return an;
         }
 
