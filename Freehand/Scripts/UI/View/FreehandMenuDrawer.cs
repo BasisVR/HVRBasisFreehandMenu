@@ -35,6 +35,7 @@ namespace HVR.Freehand.Internal
             if (!_menu._started) return;
             if (_menu._controls._anim == null) return;
             _menu._view.CheckRootMoved();
+            _resize = _menu._controls.TakeResize(out _resizeRatio);
             for (int hand = 0; hand < 2; hand++)
             {
                 if (_menu._hands[hand].Open == 1 || _menu._hands[hand].Drawn == 1) DrawMenu(hand);
@@ -43,6 +44,9 @@ namespace HVR.Freehand.Internal
             _menu._propEvents.UpdateInteractions();   // HoverStart / HoverEnd of the props' items, now that the hover is known (Props/FreehandPropEvents.cs)
             _menu._ghostView.DrawGhosts();
         }
+
+        private bool _resize;          // the player's size changed: the open menus follow in this frame
+        private float _resizeRatio;
 
         internal void DrawMenu(int hand)
         {
@@ -77,6 +81,12 @@ namespace HVR.Freehand.Internal
                 FinishClose(hand);   // (opened again while it was still fading out)
                 _fadeAt[hand] = Time.time;
                 _menu._layout.OpenLayout(hand, eye, eyeRotation, now, desk, fovScale);
+                _menu._controls.MenusPlaced();
+            }
+            else if (_resize)
+            {
+                _menu._layout.Resize(hand, _menu._hands[hand].CamLast, eye, _resizeRatio, desk, fovScale);
+                _menu._controls.MenusPlaced();
             }
             else if (desk)
             {
@@ -95,7 +105,7 @@ namespace HVR.Freehand.Internal
                     _menu._centering.RecenterPage(hand, false);
                 }
             }
-            _menu._hands[hand].CamLast = eye;
+            if (!_menu._controls.ResizeWaits) _menu._hands[hand].CamLast = eye;
             _menu._hands[hand].Drawn = 1;
             // props come and go: a page whose prop is gone goes back
             bool popped = false;

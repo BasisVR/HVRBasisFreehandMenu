@@ -4,6 +4,8 @@
 
 using System;
 using Basis.Scripts.BasisSdk.Interactions;
+using Basis.Scripts.Device_Management.Devices;
+using Basis.Scripts.Drivers;
 using Basis.BasisUI;
 using UnityEngine;
 using static HVR.Freehand.Internal.FreehandColorPickerWidget;
@@ -33,6 +35,9 @@ namespace HVR.Freehand.Internal
         private readonly Vector3[] _palm = new Vector3[2];   // per hand: the palm in the hand bone's space (FindPalm)
         private HumanBodyBones[] _fingerBones;
         internal float _scale = 1f;
+        private bool _resized;             // the player's size changed and the open menus have not followed yet
+        private float _resizeRatio = 1f;
+        private float _seatedLift;         // what seated mode raised the player by (metres of the play space) when the open menus were last placed
         private float _pollAt;
 
         // ---- Sticks, triggers and keys (per hand) ----
@@ -79,8 +84,61 @@ namespace HVR.Freehand.Internal
             }
         }
 
+        // ---- the player's size changed (Custom Scale, another avatar, calibration) while a menu is open ----
+
+        internal void OnDeviceScaleChanged(BasisHeightDriver.BasisDeviceScaleChange change)
+        {
+            if (FreehandPlayers.LocalAnimator(out float scale) != null && scale > 0.01f) _scale = scale;
+            if (change.OldScale > 1e-5f) _resizeRatio *= change.NewScale / change.OldScale;
+            _resized = true;
+        }
+
+        // True once after a change, when the camera is where the new size puts it. ratio: new size / old size.
+        internal bool TakeResize(out float ratio)
+        {
+            ratio = _resizeRatio;
+            if (!_resized || !HeadHasNewScale()) return false;
+            _resized = false;
+            _resizeRatio = 1f;
+            return true;
+        }
+
+        internal bool ResizeWaits => _resized;
+
+        // The headset's pose takes a new scale when the devices are read the next time.
+        private static bool HeadHasNewScale()
+        {
+            if (FreehandPlatform.IsDesktop || FreehandPlayers.Fake != null) return true;
+            BasisLocalCameraDriver driver = BasisLocalCameraDriver.Instance;
+            BasisInput head = driver != null && driver.BasisLockToInput != null ? driver.BasisLockToInput.BasisInput : null;
+            if (head == null) return true;
+            BasisCalibrationMath.ScaleDeviceCoord(head.UnscaledDeviceCoord.position, head.UnscaledDeviceCoord.rotation, BasisHeightDriver.DeviceScale, BasisInput.OffsetCoords.position, BasisInput.OffsetCoords.rotation, out Vector3 scaled, out _);
+            return (scaled - head.ScaledDeviceCoord.position).sqrMagnitude < 1e-8f * Mathf.Max(1f, BasisHeightDriver.DeviceScale * BasisHeightDriver.DeviceScale);
+        }
+
+        private static float SeatedLift => SMModuleSitStand.IsSteatedMode ? SMModuleSitStand.MissingHeightDelta : 0f;
+
+        internal void MenusPlaced() { _seatedLift = SeatedLift; }
+
+        // Sitting down or standing up (seated mode) raises or lowers the player, often at the same size: the open menus go with the eyes.
+        internal void OnHeightChanged(BasisHeightDriver.HeightModeChange change)
+        {
+            if (change != BasisHeightDriver.HeightModeChange.OnSitStandChanged || _resized || FreehandPlatform.IsDesktop) return;
+            float raised = (SeatedLift - _seatedLift) * BasisHeightDriver.DeviceScale;
+            MenusPlaced();
+            if (Mathf.Abs(raised) < 0.0001f) return;
+            Vector3 move = Vector3.up * (raised * BasisLocalPlayspaceMover.FlipUpSign);
+            for (int hand = 0; hand < 2; hand++)
+            {
+                if (_menu._hands[hand].Drawn == 0) continue;
+                _menu._hands[hand].Origin += move;
+                _menu._hands[hand].Start += move;
+                _menu._layout.Layout(hand);
+            }
+        }
+
         // The point the hand aims with, where its menu opens: the estimated tip of the index finger on the player's real controller (FreehandControllerPose, whatever the avatar's hand does,
-        // e.g. under an IK override of a prop), scaled by the avatar's scale. Without a controller (desktop, no device holds the role) the palm of the avatar's hand.
+        // e.g. under an IK override of a prop), scaled by the player's size. Without a controller (desktop, no device holds the role) the palm of the avatar's hand.
         internal Vector3 PointerPosition(int hand)
         {
             FreehandControllerHand ch = hand == 0 ? FreehandControllerHand.Left : FreehandControllerHand.Right;

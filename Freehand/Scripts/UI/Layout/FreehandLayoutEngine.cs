@@ -105,6 +105,19 @@ namespace HVR.Freehand.Internal
             _menu._hands[hand].Radius = SphereRadius * sphereScale;
         }
 
+        // The player's size changed while the menu is open: it keeps its place and size as the player sees and reaches it. lastEye and eye: the camera before and after the change.
+        internal void Resize(int hand, Vector3 lastEye, Vector3 eye, float ratio, bool desk, float fovScale)
+        {
+            FreehandHandState state = _menu._hands[hand];
+            Vector3 origin = eye + (state.Origin - lastEye) * ratio;
+            Vector3 slide = state.Start - state.Origin;   // (Keep menus centred: how far the page is slid, in menu sizes)
+            float before = state.MScale;
+            SetMenuScale(hand, desk, fovScale);
+            state.Origin = origin;
+            state.Start = origin + slide * (state.MScale / before);
+            Layout(hand);
+        }
+
         // ---- Laying the menu out ----
 
         // The menu is laid out when it opens: the baseline (where the fingertip was) and the camera give the axis of a virtual sphere, the items are placed around the
