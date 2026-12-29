@@ -33,7 +33,7 @@ namespace HVR.Freehand.Internal
             {
                 BasisInput device = devices[i];
                 if (device == null || device.IgnoresPose || !device.TryGetRole(out BasisBoneTrackedRole deviceRole) || deviceRole != role) continue;
-                device.GetFinalScaledPose(out Vector3 local, out Quaternion localRotation);   // the player's space, scaled like the avatar, with the device's own offset
+                device.GetSmoothedScaledPose(out Vector3 local, out Quaternion localRotation);   // the player's space, scaled like the avatar, with the device's own offset
                 Matrix4x4 playerToWorld = BasisLocalPlayer.localToWorldMatrix;
                 position = playerToWorld.MultiplyPoint3x4(local);
                 // the direction the hand points: the raycast pose is made from the same device pose every frame, so it is only trusted when it is where the controller is

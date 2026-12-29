@@ -1,7 +1,7 @@
 {
   "name": "dev.hai-vr.basis.freehand-menu",
   "displayName": "Basis HVR Freehand Menu",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A menu for Basis to control options in user-generated content and Basis itself.",
   "author": {
     "name": "Haï~"
@@ -9,6 +9,9 @@
   "license": "MIT",
   "dependencies": {
     "com.unity.addressables": "4.2.0"
+  },
+  "basis": {
+    "from": "2026-12-29"
   },
   "vpmDependencies": {
     "dev.hai-vr.basis.comms": "0.0.1"

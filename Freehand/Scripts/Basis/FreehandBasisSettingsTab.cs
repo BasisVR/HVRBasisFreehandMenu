@@ -129,13 +129,12 @@ namespace HVR.Freehand.Internal
 
         // ---- controls ----
 
-        // A collapsible section of the tab, open by default (Basis remembers it open or closed), as in Basis' Body Tracking tab: the header shows the tooltip on hover, the content is a group with the same title.
+        // A collapsible section of the tab, open by default (Basis remembers it open or closed), as in Basis' Body Tracking tab: the header shows the tooltip on hover, the content is a group without a title of its own.
         private static void Section(RectTransform parent, string title, string tooltip, Action<RectTransform> addContent)
         {
             PanelSectionToggle header = PanelSectionToggle.CreateNewEntry(parent);
             header.Descriptor.SetTooltip(tooltip);
-            PanelElementDescriptor group = PanelSectionToggleHelpers.CreateCollapsibleContentGroup(header, parent, title);
-            group.SetIcon(AddressableAssets.Sprites.Settings);
+            PanelElementDescriptor group = PanelSectionToggleHelpers.CreateCollapsibleContentGroup(header, parent, title, showGroupTitle: false);
             addContent(group.ContentParent);   // (while the group is still active, so that its controls start)
             PanelSectionToggleHelpers.FinalizeCollapsibleGroup(header, group, true, _ =>
             {
