@@ -84,6 +84,16 @@ namespace HVR.Freehand.Tests
             FreehandVixxy.Fake.Add(o.AddComponent<HVRVixxyMenuItem>());
         }
 
+        private HVRVixxyMenuItem AddVixxyItem(string objectName, params (string title, float value)[] choices)
+        {
+            AddVixxyItem(objectName);
+            HVRVixxyMenuItem item = (HVRVixxyMenuItem)FreehandVixxy.Fake[FreehandVixxy.Fake.Count - 1];
+            HVRVixxyControl control = item.GetComponent<HVRVixxyControl>();
+            control.choices = Array.ConvertAll(choices, c => new HVRVixxyChoiceControl { title = c.title, value = c.value });
+            typeof(HVRVixxyMenuItem).GetField("control", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(item, control);   // (the item finds it when the avatar is ready)
+            return item;
+        }
+
         private bool InPropsPage(BasisFreehandMenuShim shim)
         {
             FreehandMenuRegistry r = _m.Menu._registry;
@@ -193,6 +203,60 @@ namespace HVR.Freehand.Tests
             until = Time.realtimeSinceStartup + 5f;
             while (!shim.IsRegistered() && Time.realtimeSinceStartup < until) yield return _m.Frames(1);
             Assert.IsTrue(shim.IsRegistered(), "worn again: the menus come back");
+        }
+
+        [Test]
+        public void ChoicesWithoutAName_AreNotShown_WhenTwoOrMoreHaveOne()
+        {
+            HVRVixxyMenuItem item = AddVixxyItem("Blush", ("OFF", 0f), ("", 0.01f), ("ON", 1f));
+            Assert.AreEqual(2, FreehandVixxy.ChoiceCount(item));
+            Assert.AreEqual("OFF", FreehandVixxy.ChoiceTitle(item, 0));
+            Assert.AreEqual("ON", FreehandVixxy.ChoiceTitle(item, 1));
+            Assert.AreEqual(1f, FreehandVixxy.ChoiceValue(item, 1));
+            Assert.AreEqual(string.Empty, FreehandVixxy.ChoiceTitle(item, 2));
+            Assert.AreEqual(0f, FreehandVixxy.ChoiceValue(item, 2));
+            Assert.AreEqual(string.Empty, FreehandVixxy.ChoiceTitle(item, -1));
+
+            item = AddVixxyItem("Four", (null, -1f), ("Low", 0f), ("  ", 0.5f), ("High", 1f), ("Highest", 2f));
+            Assert.AreEqual(3, FreehandVixxy.ChoiceCount(item));
+            Assert.AreEqual(2f, FreehandVixxy.ChoiceValue(item, 2));
+            Assert.AreEqual(-1f, FreehandVixxy.MinValue(item), "the range of a slider is the one of all the choices");
+            Assert.AreEqual(2f, FreehandVixxy.MaxValue(item));
+        }
+
+        [Test]
+        public void ChoicesWithoutAName_AreShown_WhenFewerThanTwoHaveOne_OrThereAreOnlyTwo()
+        {
+            Assert.AreEqual(3, FreehandVixxy.ChoiceCount(AddVixxyItem("One name", ("OFF", 0f), ("", 1f), ("", 2f))));
+            Assert.AreEqual(3, FreehandVixxy.ChoiceCount(AddVixxyItem("No name", ("", 0f), ("", 1f), ("", 2f))));
+            HVRVixxyMenuItem two = AddVixxyItem("Two", ("", 0f), ("ON", 1f));
+            Assert.AreEqual(2, FreehandVixxy.ChoiceCount(two));
+            Assert.AreEqual("ON", FreehandVixxy.ChoiceTitle(two, 1));
+        }
+
+        [UnityTest]
+        public IEnumerator AControlWithTwoNamedChoicesOfThree_IsAToggle()
+        {
+            FreehandPlayers.FakeWorn = _avatar;
+            HVRVixxyMenuItem blush = AddVixxyItem("Blush", ("OFF", 0f), ("", 0.01f), ("ON", 1f));
+            HVRVixxyMenuItem size = AddVixxyItem("Size", ("Small", 0f), ("", 0.5f), ("Medium", 1f), ("Large", 2f));
+            yield return MenuHarness.Create(false, m => _m = m);
+            yield return _m.Settle();
+            yield return _m.Open(R);
+            yield return _m.ClickLabel("Avatar");
+            yield return _m.Settle();
+
+            yield return _m.ClickLabel("Blush");
+            Assert.AreEqual(1f, blush.GetValue(), "a click goes to the other named choice\n" + _m.Describe(R));
+            Assert.IsNotNull(_m.FindLabel(R, "Blush"), "it does not open a page\n" + _m.Describe(R));
+            yield return _m.ClickLabel("Blush");
+            Assert.AreEqual(0f, blush.GetValue(), _m.Describe(R));
+
+            yield return _m.ClickLabel("Size");
+            StringAssert.Contains("Size", _m.Title(R), "three named choices: a page\n" + _m.Describe(R));
+            Assert.AreEqual(3, _m.ItemLabels(R).Count, _m.Describe(R));
+            yield return _m.ClickLabel("Large");
+            Assert.AreEqual(2f, size.GetValue(), _m.Describe(R));
         }
 
         [Test]
