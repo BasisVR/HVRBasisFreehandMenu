@@ -246,8 +246,8 @@ namespace HVR.Freehand.Internal
                 }
                 cur = _menu._input[hand].DragFrac;
             }
-            _menu._view.ShowCap(CapSlider + hand, true, pL, pR);
-            _menu._view.ShowCap(CapSliderShadow + hand, true, pL, pR);
+            _menu._view.ShowCap(CapSlider + hand, true, pL, pR, k);
+            _menu._view.ShowCap(CapSliderShadow + hand, true, pL, pR, k);
             GameObject disc = _disc[hand];
             if (!disc.activeSelf) disc.SetActive(true);
             Vector3 center = (pL + pR) * 0.5f;
@@ -260,8 +260,8 @@ namespace HVR.Freehand.Internal
         internal void HideSlider(int hand)
         {
             _menu._colorPicker.HideHue(hand);
-            _menu._view.ShowCap(CapSlider + hand, false, Vector3.zero, Vector3.zero);
-            _menu._view.ShowCap(CapSliderShadow + hand, false, Vector3.zero, Vector3.zero);
+            _menu._view.ShowCap(CapSlider + hand, false, Vector3.zero, Vector3.zero, 1f);
+            _menu._view.ShowCap(CapSliderShadow + hand, false, Vector3.zero, Vector3.zero, 1f);
             if (_disc[hand].activeSelf) _disc[hand].SetActive(false);
         }
 

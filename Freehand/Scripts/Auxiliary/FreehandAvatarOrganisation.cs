@@ -681,8 +681,8 @@ namespace HVR.Freehand.Internal
             float y = _menu._layout._offsetY[hand * Slots + row] + (_edZone[hand] == ZoneBefore ? 0.5f : -0.5f) * RowStep;
             Vector3 a = _menu._layout.PosAt(hand, x - 0.02f, y);
             Vector3 b = _menu._layout.PosAt(hand, x + length, y);
-            _menu._view.ShowCap(CapSlider + hand, true, a, b);
-            _menu._view.ShowCap(CapSliderShadow + hand, true, a, b);
+            _menu._view.ShowCap(CapSlider + hand, true, a, b, _menu._hands[hand].MScale);
+            _menu._view.ShowCap(CapSliderShadow + hand, true, a, b, _menu._hands[hand].MScale);
         }
 
         // The colour of a row while something is dragged: the dragged row is dimmed, the row an item would be grouped into is in the vivid version of its colour (FlashHighlight).

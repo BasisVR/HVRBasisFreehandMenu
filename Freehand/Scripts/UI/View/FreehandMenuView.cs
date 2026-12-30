@@ -515,8 +515,11 @@ namespace HVR.Freehand.Internal
 
         // ================================================================== line capsules
 
-        // A line capsule: its two bones go to the two ends, turned so that +Y points along the line; the capsule between them stretches, so its thickness never changes.
-        internal void ShowCap(int i, bool on, Vector3 a, Vector3 b)
+        private const float CapsuleScale = 3f;   // the thickness of the capsule's mesh is the one for VR at the default text size (50%), where the scale of the menu is 1/3
+
+        // A line capsule: its two bones go to the two ends, turned so that +Y points along the line; the capsule between them stretches, so its length does not change its thickness.
+        // `scale` is the scale of the menu: the thickness follows it, like the texts and the disc.
+        internal void ShowCap(int i, bool on, Vector3 a, Vector3 b, float scale)
         {
             GameObject cap = _capsule[i];
             if (cap == null) return;
@@ -531,6 +534,8 @@ namespace HVR.Freehand.Internal
             // jumps. The object itself snaps once (it does not move while the line is drawn from the same anchor), and the offset of the end keeps full precision.
             Transform ct = cap.transform;
             ct.position = a;
+            float thickness = Mathf.Max(scale * CapsuleScale, 0.0001f);   // (never 0: the end of the line is converted to the capsule object's frame below)
+            ct.localScale = new Vector3(thickness, thickness, thickness);
             ct.GetPositionAndRotation(out Vector3 a0, out Quaternion capRotation);   // where it really is (the same as a within the grid of the prop's position)
             Vector3 dir = b - a0;
             Quaternion q = dir.sqrMagnitude > 0.0000001f ? Quaternion.FromToRotation(Vector3.up, dir.normalized) : Quaternion.identity;

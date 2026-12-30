@@ -215,16 +215,16 @@ namespace HVR.Freehand.Internal
             if (mode == 1)
             {
                 // no chroma line: the square has the chroma
-                _menu._view.ShowCap(CapSlider + hand, false, Vector3.zero, Vector3.zero);
-                _menu._view.ShowCap(CapSliderShadow + hand, false, Vector3.zero, Vector3.zero);
+                _menu._view.ShowCap(CapSlider + hand, false, Vector3.zero, Vector3.zero, 1f);
+                _menu._view.ShowCap(CapSliderShadow + hand, false, Vector3.zero, Vector3.zero, 1f);
                 if (disc.activeSelf) disc.SetActive(false);
                 return;
             }
             // the chroma line and its disc
             Vector3 pL = _menu._layout.PosAt(hand, lx0, ly);
             Vector3 pR = _menu._layout.PosAt(hand, lx0 + SliderLen, ly);
-            _menu._view.ShowCap(CapSlider + hand, true, pL, pR);
-            _menu._view.ShowCap(CapSliderShadow + hand, true, pL, pR);
+            _menu._view.ShowCap(CapSlider + hand, true, pL, pR, k);
+            _menu._view.ShowCap(CapSliderShadow + hand, true, pL, pR, k);
             if (!disc.activeSelf) disc.SetActive(true);
             Quaternion lrot = _menu._layout.TextRotation(hand, (pL + pR) * 0.5f);
             disc.transform.SetPositionAndRotation(Vector3.Lerp(pL, pR, cc / 200f) + (lrot * Vector3.back) * (MenuLift * k), lrot);

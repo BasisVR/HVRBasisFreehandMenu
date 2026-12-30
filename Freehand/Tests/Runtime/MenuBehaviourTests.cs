@@ -1186,6 +1186,59 @@ namespace HVR.Freehand.Tests
             Assert.IsNotNull(_m.FindLabel(R, "0.5 m"), "the prop's own value text" + Shown());
         }
 
+        // The thickness (world) of the drawn line of the slider page: the size of its mesh across the line.
+        private float SliderLineThickness(string name)
+        {
+            foreach (SkinnedMeshRenderer line in _m.MenuObject.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                if (line.name != name && line.transform.parent.name != name) continue;
+                Mesh mesh = new Mesh();
+                line.BakeMesh(mesh, true);
+                Vector3[] vertices = mesh.vertices;
+                Object.DestroyImmediate(mesh);
+                Vector3 a = line.bones[0].position, along = (line.bones[1].position - a).normalized;
+                float radius = 0f;
+                foreach (Vector3 vertex in vertices) radius = Mathf.Max(radius, Vector3.Cross(line.transform.TransformPoint(vertex) - a, along).magnitude);
+                return 2f * radius;
+            }
+            Assert.Fail(name + " is not shown" + Shown());
+            return 0f;
+        }
+
+        [UnityTest]
+        public IEnumerator Vr_SliderLine_IsAsThickAsTheMenuIsBig()
+        {
+            yield return Start(false);
+            SliderProp(new List<float>());
+            yield return _m.Open(R);
+            yield return OpenProp();
+            yield return _m.ClickLabel("Volume");
+            yield return _m.Settle();
+            var state = _m.Menu._hands[R];
+            FakeRig rig = (FakeRig)FreehandPlayers.Fake;
+            float size = state.MScale, line = SliderLineThickness("SliderCapsule1"), shadow = SliderLineThickness("SliderCapsuleShadow1");
+            Assert.Greater(line, 0.0005f);
+            Assert.Less(line, 0.02f);
+            float now = 1f;
+            foreach (float next in new[] { 0.3f / 1.6f, 5f / 1.6f, 1f })
+            {
+                rig.Scale = next;
+                _m.Camera.transform.position = new Vector3(0f, 1.6f * next, 0f);
+                _m.Menu._controls.OnDeviceScaleChanged(new BasisHeightDriver.BasisDeviceScaleChange { OldScale = now, NewScale = next });
+                _m.AimAway(R);
+                yield return _m.Frames(2);
+                now = next;
+                Assert.AreEqual(size * next, state.MScale, 1e-4f * next);
+                Assert.AreEqual(next, SliderLineThickness("SliderCapsule1") / line, 0.01f * next, "the line at the player size " + next);
+                Assert.AreEqual(next, SliderLineThickness("SliderCapsuleShadow1") / shadow, 0.01f * next, "its shadow at the player size " + next);
+            }
+            _m.Menu._settings._options.TextSize = 3;   // 50% -> 100%
+            _m.Menu._settings.ApplySize();
+            yield return _m.Settle();
+            Assert.AreEqual(1.5f, state.MScale / size, 0.01f);
+            Assert.AreEqual(1.5f, SliderLineThickness("SliderCapsule1") / line, 0.02f, "the line at the text size 100%");
+        }
+
         [UnityTest]
         public IEnumerator Vr_PropSlider_EventsFollowTheApplyMode()
         {
