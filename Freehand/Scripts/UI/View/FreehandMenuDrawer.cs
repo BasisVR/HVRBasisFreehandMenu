@@ -537,8 +537,8 @@ namespace HVR.Freehand.Internal
                 a = _menu._layout._pos[hand * Slots + slot];
                 on = true;
             }
-            _menu._view.ShowCap(CapAnchor + hand, on, a, b);
-            _menu._view.ShowCap(CapAnchorShadow + hand, on, a, b);
+            _menu._view.ShowCap(CapAnchor + hand, on, a, b, _menu._hands[hand].MScale);
+            _menu._view.ShowCap(CapAnchorShadow + hand, on, a, b, _menu._hands[hand].MScale);
         }
 
         // A text whose box is moved sideways from the item's place (left / right aligned, captions) would leave the sphere along the tangent: its place is put back on the sphere and it faces
@@ -571,8 +571,8 @@ namespace HVR.Freehand.Internal
             _menu._slider.EndDrag(hand);
             _menu._slider.HideSlider(hand);
             _menu._bigIcons.HideBigIcons(hand, 0);
-            _menu._view.ShowCap(CapAnchor + hand, false, Vector3.zero, Vector3.zero);
-            _menu._view.ShowCap(CapAnchorShadow + hand, false, Vector3.zero, Vector3.zero);
+            _menu._view.ShowCap(CapAnchor + hand, false, Vector3.zero, Vector3.zero, 1f);
+            _menu._view.ShowCap(CapAnchorShadow + hand, false, Vector3.zero, Vector3.zero, 1f);
             _menu._dots.ShowDot(hand, false, Vector3.zero, 1f);
         }
 

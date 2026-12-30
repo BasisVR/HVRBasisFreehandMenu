@@ -479,8 +479,8 @@ namespace HVR.Freehand.Internal
             float anchorY = _ghosts.State[ghost].SliderY;
             Vector3 pL = GhostOnSphere(ghost, _ghosts.State[ghost].Start + right * ((anchorX + SliderStart) * k) + up * (anchorY * k));
             Vector3 pR = GhostOnSphere(ghost, _ghosts.State[ghost].Start + right * ((anchorX + SliderStart + SliderLen) * k) + up * (anchorY * k));
-            _menu._view.ShowCap(CapGhostSlider + ghost, true, pL, pR);
-            _menu._view.ShowCap(CapGhostSliderShadow + ghost, true, pL, pR);
+            _menu._view.ShowCap(CapGhostSlider + ghost, true, pL, pR, k);
+            _menu._view.ShowCap(CapGhostSliderShadow + ghost, true, pL, pR, k);
             GameObject disc = _menu._slider._disc[DiscGhost + ghost];
             if (!disc.activeSelf) disc.SetActive(true);
             Quaternion rot = GhostRotation(ghost, (pL + pR) * 0.5f, up);
@@ -490,8 +490,8 @@ namespace HVR.Freehand.Internal
 
         private void HideGhostSlider(int ghost)
         {
-            _menu._view.ShowCap(CapGhostSlider + ghost, false, Vector3.zero, Vector3.zero);
-            _menu._view.ShowCap(CapGhostSliderShadow + ghost, false, Vector3.zero, Vector3.zero);
+            _menu._view.ShowCap(CapGhostSlider + ghost, false, Vector3.zero, Vector3.zero, 1f);
+            _menu._view.ShowCap(CapGhostSliderShadow + ghost, false, Vector3.zero, Vector3.zero, 1f);
             if (_menu._slider._disc[DiscGhost + ghost].activeSelf) _menu._slider._disc[DiscGhost + ghost].SetActive(false);
         }
     }

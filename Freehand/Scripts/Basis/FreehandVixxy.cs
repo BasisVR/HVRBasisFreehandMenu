@@ -90,24 +90,25 @@ namespace HVR.Freehand.Internal
             return AllChoicesValid(item) ? item.Control.Max() : 0f;
         }
 
+        // The choices the menu shows. When a control has three choices or more and at least two of them have a name, the ones without a name are not shown: they still have their effect while a
+        // transition goes through them. With two choices left, the item is a toggle. The indices given to ChoiceValue and ChoiceTitle count the shown choices only.
         internal static int ChoiceCount(HVRVixxyMenuItem item)
         {
-            if (HasControl(item) == false || item.Control.choices == null)
-            {
-                return 0;
-            }
-
-            return item.Control.choices.Length;
+            int all = AllChoiceCount(item);
+            int named = NamedChoiceCount(item, all);
+            return HidesUnnamed(all, named) ? named : all;
         }
 
         internal static float ChoiceValue(HVRVixxyMenuItem item, int index)
         {
-            return IsValidChoice(item, index) ? item.Control.choices[index].value : 0f;
+            HVRVixxyChoiceControl choice = ShownChoice(item, index);
+            return choice != null ? choice.value : 0f;
         }
 
         internal static string ChoiceTitle(HVRVixxyMenuItem item, int index)
         {
-            return IsValidChoice(item, index) ? item.Control.choices[index].title : string.Empty;
+            HVRVixxyChoiceControl choice = ShownChoice(item, index);
+            return choice != null ? choice.title : string.Empty;
         }
 
         internal static bool IsSlider(HVRVixxyMenuItem item)
@@ -120,16 +121,52 @@ namespace HVR.Freehand.Internal
             return item != null ? item.ResolveTitle() ?? string.Empty : string.Empty;
         }
 
-        private static bool IsValidChoice(HVRVixxyMenuItem item, int index)
+        private static int AllChoiceCount(HVRVixxyMenuItem item)
         {
-            return index >= 0 && index < ChoiceCount(item) && item.Control.choices[index] != null;
+            return HasControl(item) && item.Control.choices != null ? item.Control.choices.Length : 0;
+        }
+
+        private static bool IsNamed(HVRVixxyChoiceControl choice)
+        {
+            return choice != null && !string.IsNullOrWhiteSpace(choice.title);
+        }
+
+        private static int NamedChoiceCount(HVRVixxyMenuItem item, int all)
+        {
+            int named = 0;
+            for (int i = 0; i < all; i++)
+            {
+                if (IsNamed(item.Control.choices[i])) named++;
+            }
+
+            return named;
+        }
+
+        private static bool HidesUnnamed(int all, int named)
+        {
+            return all >= 3 && named >= 2;
+        }
+
+        // The index-th shown choice, null when there is none.
+        private static HVRVixxyChoiceControl ShownChoice(HVRVixxyMenuItem item, int index)
+        {
+            int all = AllChoiceCount(item);
+            if (index < 0 || index >= all) return null;
+            HVRVixxyChoiceControl[] choices = item.Control.choices;
+            if (!HidesUnnamed(all, NamedChoiceCount(item, all))) return choices[index];
+            for (int i = 0; i < all; i++)
+            {
+                if (IsNamed(choices[i]) && index-- == 0) return choices[i];
+            }
+
+            return null;
         }
 
         // Min()/Max()/IsRegularToggle dereference choice entries, so a half-authored control would throw
         // an NRE into the menu. Verify before handing them the array.
         private static bool AllChoicesValid(HVRVixxyMenuItem item)
         {
-            int count = ChoiceCount(item);
+            int count = AllChoiceCount(item);
             if (count == 0)
             {
                 return false;
